@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ура, свидание! 🎉</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+
+<div class="final-container">
+    <div class="notebook-card">
+        
+        <div class="polaroid-sticker">
+            <div class="polaroid-heart">❤️</div>
+        </div>
+
+        <h1>Это встреча! 💌</h1>
+        
+        <p class="subtitle">
+            отлично, отлично, отлично. Жду не дождусь! <br>
+        </p>
+        
+        <p class="ps-text">
+            *p.s. нормальные люди просто пишут в соцсетях, но я сделал этот сайт для тебя.*
+        </p>
+
+        <div class="summary-box">
+            <div class="summary-item">
+                <span class="icon">📅</span>
+                <div class="details">
+                    <span class="label">КОГДА</span>
+                    <span class="value" id="final-date">Пятница, 26 июня в 19:00</span>
+                </div>
+            </div>
+
+            <div class="summary-item">
+                <span class="icon">📍</span>
+                <div class="details">
+                    <span class="label">КУДА ИДЕМ</span>
+                    <span class="value" id="final-places">Ресторан, Прогулка</span>
+                </div>
+            </div>
+        </div>
+
+        <button class="copy-plan-btn" onclick="copyPlan()">
+            📋 Скопируй план и отправь его мне
+        </button>
+        
+    </div>
+</div>
+
+<script>
+    // Этот код сработает сразу, как только откроется финальная страница
+    document.addEventListener("DOMContentLoaded", () => {
+        // Достаем данные из памяти
+        const savedDate = localStorage.getItem("selectedDate");
+        const savedPlaces = localStorage.getItem("selectedPlaces");
+
+        // Если дата есть в памяти — подставляем её
+        if (savedDate) {
+            document.getElementById("final-date").innerText = savedDate;
+        } else {
+            document.getElementById("final-date").innerText = "День еще не выбран 🥲";
+        }
+
+        // Если места есть в памяти — подставляем их
+        if (savedPlaces && savedPlaces.length > 0) {
+            document.getElementById("final-places").innerText = savedPlaces;
+        } else {
+            document.getElementById("final-places").innerText = "Куда-нибудь, где уютно ✨";
+        }
+    });
+
+    // Функция для копирования плана (остается прежней)
+    function copyPlan() {
+        const date = document.getElementById('final-date').innerText;
+        const places = document.getElementById('final-places').innerText;
+        
+        const textToCopy = `Наш план на свидание! ✨\n📅 Когда: ${date}\n📍 Куда: ${places}\n\nЖду с нетерпением! 🥰`;
+        
+        navigator.clipboard.writeText(textToCopy).then(() => {
+            const btn = document.querySelector('.copy-plan-btn');
+            btn.innerText = 'Скопиравано! Теперь отправь мне 😉';
+            btn.style.backgroundColor = '#4CAF50';
+            
+            setTimeout(() => {
+                btn.innerText = '📋 Скопируй план и отправь его мне';
+                btn.style.backgroundColor = '#E84E84';
+            }, 3000);
+        }).catch(err => {
+            console.error('Не удалось скопировать: ', err);
+        });
+    }
+</script>
+
+</body>
+</html>

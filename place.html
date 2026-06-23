@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment website</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <h1>Куда хочешь сходить?</h1>
+    <p class="subtitle">(можно выбрать несколько вариантов)</p>
+
+    <!-- Сетка с 6 карточками мест -->
+    <div class="places-grid">
+        
+        <!-- 1. Ресторан -->
+        <div class="place-card" onclick="toggleSelect(this)">
+            <div class="img-wrapper">
+                <img src="img/restoran.svg" alt="Ресторан" class="place-img">
+            </div>
+            <span class="place-title">Ресторан</span>
+        </div>
+
+        <!-- 2. Бар -->
+        <div class="place-card" onclick="toggleSelect(this)">
+            <div class="img-wrapper">
+                <img src="img/bar.svg" alt="Бар" class="place-img">
+            </div>
+            <span class="place-title">Уютный бар</span>
+        </div>
+
+        <!-- 3. Парк / Прогулка -->
+        <div class="place-card" onclick="toggleSelect(this)">
+            <div class="img-wrapper">
+                <img src="img/parc.svg" alt="Парк" class="place-img">
+            </div>
+            <span class="place-title">Прогулка</span>
+        </div>
+
+        <!-- 4. Музей -->
+        <div class="place-card" onclick="toggleSelect(this)">
+            <div class="img-wrapper">
+                <img src="img/museum.svg" alt="Музей" class="place-img">
+            </div>
+            <span class="place-title">Музей</span>
+        </div>
+
+        <!-- 5. Стендап / Шоу -->
+        <div class="place-card" onclick="toggleSelect(this)">
+            <div class="img-wrapper">
+                <img src="img/stand_up.svg" alt="Стендап" class="place-img">
+            </div>
+            <span class="place-title">Стендап</span>
+        </div>
+
+        <!-- 6. Клуб / Танцы -->
+        <div class="place-card" onclick="toggleSelect(this)">
+            <div class="img-wrapper">
+                <img src="img/club.svg" alt="Танцы" class="place-img">
+            </div>
+            <span class="place-title">Танцы</span>
+        </div>
+
+    </div>
+
+    <!-- Кнопка финала или перехода к следующему шагу -->
+    <div class="answerbatton">
+        <a href="final.html" class="links">сюда! →</a>
+    </div>
+</div>
+
+<script>
+    function toggleSelect(card) {
+        card.classList.toggle('selected');
+        saveSelectedPlaces(); // Запускаем сохранение
+    }
+
+    function saveSelectedPlaces() {
+        // Находим все карточки, у которых сейчас есть класс selected
+        const selectedCards = document.querySelectorAll('.place-card.selected');
+        
+        // Собираем их текстовые названия в один массив
+        const placesArray = [];
+        selectedCards.forEach(card => {
+            const title = card.querySelector('.place-title').innerText;
+            placesArray.push(title);
+        });
+
+        // Сохраняем массив в память, объединяя через запятую (например: "Ресторан, Танцы")
+        localStorage.setItem("selectedPlaces", placesArray.join(", "));
+    }
+</script>
+
+</body>
+</html>
+

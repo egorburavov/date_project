@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment website</title>
+    
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+<body>
+
+<div class="date-card">
+    <h1>Так... когда ты свободна?</h1>
+    <label for="date-picker">выбери день ✨</label>
+    
+    <input type="text" id="date-picker" placeholder="Нажми, чтобы выбрать...">
+</div>
+
+<div class="answerbatton">
+    <a href="place.html" class="links">хорошо</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<script>
+    flatpickr("#date-picker", {
+        dateFormat: "d.m.Y", 
+        minDate: "today",
+        // Функция срабатывает каждый раз, когда выбирается дата
+        onChange: function(selectedDates, dateStr, instance) {
+            localStorage.setItem("selectedDate", dateStr);
+        }
+    });
+</script>
+
+</body>
+</html>
